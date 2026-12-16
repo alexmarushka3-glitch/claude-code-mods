@@ -92,7 +92,7 @@ test('live 2: parallel Bash calls: newest first, then the one still running, the
   const slow = $.tool.call({
     tool: 'Bash',
     command: 'slow --token=sk-secret-123',
-    description: 'Run the video suite twelve times',
+    description: 'Run the test suite twelve times',
   })
   await wait(50)
   const fast = $.tool.call({ tool: 'Bash', command: 'fast', description: 'Run the unit tests six times' })
@@ -129,7 +129,7 @@ test('live 2: parallel Bash calls: newest first, then the one still running, the
 
   expect(order).toEqual([
     'Now: Bash: Run the unit tests six times',
-    'Now: Bash: Run the video suite twelve times',
+    'Now: Bash: Run the test suite twelve times',
     '(no Now line)',
   ])
   expect(seen.some(t => t.includes('sk-secret') || t.includes('--token'))).toBe(false)

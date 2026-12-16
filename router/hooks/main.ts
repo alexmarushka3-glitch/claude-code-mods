@@ -46,7 +46,7 @@ export function rewrite(tier: Tier, current: string): { model?: string; effort?:
 }
 
 // From this many tokens in context, rereading the chat costs too much to move down.
-// A fresh session here already starts around 70k (tools, rules, plugins).
+// Assumes a fresh session with many tools and plugins starts around 70k; tune for your setup.
 export const BIG_CHAT = 100_000
 
 // rewrite(), plus: in a big chat that last ran on Opus, never drop back to Sonnet.

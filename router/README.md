@@ -1,6 +1,6 @@
 # router
 
-Cuts cost on routine work by matching the model to the job.
+Matches the model to the job: cheaper models for easy and read-only work, Opus for hard work. That saves on easy work and can cost more on hard work, which is the point: you stop paying Opus prices for quick questions without giving up Opus where it matters.
 
 ## What it does
 
@@ -20,11 +20,13 @@ Cuts cost on routine work by matching the model to the job.
 | normal: coding, debugging, research or writing over several steps | Opus |
 | hard: stubborn bug, architecture, large change, security | Opus, high effort |
 
-Short follow-ups such as "yes", "ok" or "keep going" keep the last label without asking the classifier. It never touches a model you chose that is not Sonnet or Opus, never moves a long-context (`[1m]`) session down, and once a chat is large (100k tokens) and has run on Opus, it does not drop back to Sonnet, because rereading a big chat on a new model costs more than it saves.
+The classifier sees the first 2,000 characters of the prompt. Short follow-ups such as "yes", "ok" or "keep going" keep the last label without asking it. It never touches a model you chose that is not Sonnet or Opus, never moves a long-context (`[1m]`) session down, and once a chat is large (100k tokens) and has run on Opus, it does not drop back to Sonnet, because rereading a big chat on a new model costs more than it saves.
 
-Every switch shows a short toast, so you always see what happened. The router never changes a setting: it only sets the model on the request.
+When the task label changes, a short toast says so (for example `router: simple task -> Sonnet`), and the status line shows the current label. The toast names the model the label points to; the rules above can still keep your model, so check `/router status` for what was actually sent. Every helper that is moved to Haiku gets its own toast. The router never changes a setting: it only sets the model on the request.
 
 ## Commands
+
+The `/router` command is hidden from the slash menu; type it in full.
 
 ```
 /router status      what it decided recently, and why

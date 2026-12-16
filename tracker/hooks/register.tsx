@@ -126,7 +126,7 @@ export const register: Register = on => {
       return next(e)
     }
 
-    // Ask the steps beneath first: another mod (e.g. manifest) may draw its own band
+    // Ask the steps beneath first: another mod may draw its own band
     // here, and only one tree wins unless each keeps what is beneath it.
     let below: unknown = null
 

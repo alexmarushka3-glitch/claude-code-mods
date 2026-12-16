@@ -10,12 +10,12 @@ Now: Bash: Run the unit tests · 12s
 
 ## How it behaves
 
-- One line per active helper, at most 3, then `+N more`. The whole band never goes past 5 rows.
-- A finished helper shows `done`, `failed` or `killed` for 30 seconds, then disappears.
+- One line per helper, at most 3, then `+N more` (with the "Now" line showing and 4 or more helpers: 2 lines, then `+N more`). The whole band, Hide button included, never goes past 5 rows.
+- A finished helper stays listed as `done`, `failed` or `killed` for 30 seconds, then disappears.
 - The "Now" line shows the running tool's own description or file path, never the raw command or a search pattern (those can hold secrets). It clears when the tool returns.
 - In a narrow terminal (under 50 columns) it shrinks to one line, such as `3 agents running`.
 - Long text is cut with `…`; nothing wraps. With nothing running, the band is not drawn.
-- A Hide button closes it.
+- A Hide button closes it for the rest of the session.
 - It plays well with other mods that draw above the prompt: it keeps what they draw beneath its own band.
 
 It makes no model calls, writes no files and changes no settings.

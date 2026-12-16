@@ -1,4 +1,4 @@
-// Two mods can draw in the AbovePrompt slot (e.g. `manifest`). The tracker must keep
+// Two mods can draw in the AbovePrompt slot. The tracker must keep
 // whatever sits beneath it in the chain, not replace it. Loose types on purpose.
 import { expect, test } from 'claude-code/testing'
 

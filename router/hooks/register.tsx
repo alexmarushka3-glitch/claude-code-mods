@@ -13,8 +13,10 @@ const mainOn = atom({ plugin: 'router', key: 'mainOn' } as const, true)
 const tier = atom({ plugin: 'router', key: 'tier' } as const, null as Tier | null)
 const used = atom({ plugin: 'router', key: 'used' } as const, null as string | null) // model of the last main request
 
-// It sets the `model` of a helper about to start, and the model (and effort) of main-loop
+// The router sets the `model` of a helper about to start, and the model (and effort) of main-loop
 // requests to match the task. It never calls $.config.set, so no setting is changed.
+
+// How many recent decisions /router status keeps.
 const KEEP = 20
 const USAGE = 'Usage: /router on | off | status | main on | main off'
 
@@ -154,7 +156,7 @@ export const register: Register = on => {
 
     // Bookkeeping after the fact: what we decided next to what the engine answered.
     // The awaits below (toast, log) run before the Agent result is returned, so a hang there would
-    // hold that result. Not guarded; a live-check item.
+    // hold that result. Not guarded.
     // The toast and the reason say what the engine actually did, not what we asked for.
     const answer = answerOf(result)
 
