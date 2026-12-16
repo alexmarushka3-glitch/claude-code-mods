@@ -1,0 +1,7 @@
+{
+  "name": "router",
+  "version": "0.2.0",
+  "description": "Picks the main model from the task (Sonnet or Opus) and sends cheap helper jobs to Haiku.",
+  "author": { "name": "Alex Marushka" },
+  "types": "./types/index.d.ts"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "claude-code-mods",
+  "description": "Two Claude Code mods: a live band of what Claude's helpers are doing, and a model router that sends cheap work to cheaper models",
+  "owner": { "name": "Alex Marushka" },
+  "plugins": [
+    {
+      "name": "tracker",
+      "source": "./tracker",
+      "description": "A short live list of what Claude's helpers (subagents) are doing, plus the tool running now, in a band above the prompt"
+    },
+    {
+      "name": "router",
+      "source": "./router",
+      "description": "Picks the main model from the task (Sonnet or Opus) and sends cheap helper jobs to Haiku"
+    }
+  ]
+}

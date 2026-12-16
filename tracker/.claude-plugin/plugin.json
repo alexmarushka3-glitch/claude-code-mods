@@ -1,0 +1,7 @@
+{
+  "name": "tracker",
+  "version": "0.1.0",
+  "description": "A short live list of what Claude's helpers (subagents) are doing, plus the tool running now, in a band above the prompt",
+  "author": { "name": "Alex Marushka" },
+  "types": "./types/index.d.ts"
+}
