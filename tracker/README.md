@@ -4,7 +4,7 @@ A short live list of what Claude's helpers (subagents) are doing, plus the one t
 
 ![The tracker band with three Explore helpers running](docs/band.png)
 
-The same band as text:
+Another example, as text (a finished helper and the "Now" line):
 
 ```
 ▸ Explore: Find the auth middleware · running
