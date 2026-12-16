@@ -176,11 +176,12 @@ test('live 6: 5 helpers and a running tool draw at most 5 rows with Hide, and Hi
   await ui.press({ key: 'hide' })
   await ui.unmount()
 
+  // Nothing drawn: older engines throw on mount, 2.1.346 mounts an empty band.
   let drawnAfterHide = true
 
   try {
-    const again = await $.ui.mount(band(100))
-    await again.unmount()
+    const after = await shown($, 100)
+    drawnAfterHide = after.texts.length + after.buttons > 0
   } catch {
     drawnAfterHide = false
   }
