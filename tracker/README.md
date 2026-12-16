@@ -2,6 +2,10 @@
 
 A short live list of what Claude's helpers (subagents) are doing, plus the one tool Claude is running now, in a band above the prompt. Instead of scrolling a wall of output, you see at a glance what is happening.
 
+![The tracker band with three Explore helpers running](docs/band.png)
+
+The same band as text:
+
 ```
 ▸ Explore: Find the auth middleware · running
 ▸ general-purpose: Write the migration · done
